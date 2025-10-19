@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="esp">
+<head>
+  <meta charset="UTF-8">
+  <title>Transformación</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: #000;
+      cursor: none; 
+    }
+
+    img#image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s ease;
+      display: block;
+    }
+
+    #hogar {
+  position: absolute;
+  top: 2vh;
+  left: 52vw;
+  transform: translateX(-50%);
+  display: none;
+  width: 30vw;
+  height: auto;
+  z-index: 10;
+  animation: pulse 2s infinite ease-in-out;
+}
+@keyframes pulse {
+  0% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.04);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+} 
+
+    @keyframes shakeTwist {
+  0%   { transform: translate(-1px, 1px) rotate(-14deg); }
+  20%  { transform: translate(2px, -2px) rotate(14deg); }
+  40%  { transform: translate(-2px, 2px) rotate(-14deg); }
+  60%  { transform: translate(1px, -1px) rotate(14deg); }
+  80%  { transform: translate(-1px, 2px) rotate(-14deg); }
+  100% { transform: translate(1px, -2px) rotate(14deg); }
+}
+
+#nave {
+  position: absolute;
+  pointer-events: none;
+  width: 7vw;
+  rotate: -10deg;
+  height: auto;
+  z-index: 15;
+  animation: shakeTwist 0.4s infinite;
+}
+
+  </style>
+</head>
+<body>
+
+  <img id="image" src="12.png" alt="Image">
+  <img id="hogar" src="hogar.png" alt="hogar">
+  <img id="nave" src="nave.png" alt="nave">
+
+  <script>
+    const image = document.getElementById('image');
+    const hogar = document.getElementById('hogar');
+    const nave = document.getElementById('nave');
+
+    const images = [
+      '12.png', 
+      '22.png',
+      '32.png',
+      '42.png',
+      '52.png',
+      '62.png'
+    ];
+
+    let currentImage = '12.png';
+
+    document.addEventListener('mousemove', function(e) {
+      const screenWidth = window.innerWidth;
+      const mouseX = e.clientX;
+      const center = screenWidth / 2;
+
+      const distanceFromCenter = Math.abs(mouseX - center);
+      const maxDistance = center;
+
+      const normalized = distanceFromCenter / maxDistance;
+
+      const index = Math.floor((1 - normalized) * (images.length - 1));
+      const clampedIndex = Math.min(images.length - 1, Math.max(0, index));
+
+      currentImage = images[clampedIndex];
+      image.src = currentImage;
+      
+      hogar.style.display = (currentImage === '52.png') ? 'block' : 'none';
+
+      nave.style.left = e.clientX + 'px';
+      nave.style.top = e.clientY + 'px';
+    });
+
+    image.addEventListener('click', function() {
+      if (currentImage === '52.png') {
+        window.location.href = 'prin.html';
+      }
+    });
+  </script>
+</body>
+</html>
